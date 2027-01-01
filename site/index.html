@@ -11,6 +11,7 @@
 <link rel="stylesheet" href="/codeclub.css">
 </head>
 <body class="booting">
+<a class="skip" href="#main">Skip to content</a>
 
 <!-- ============================================================
      INTRO — first screen: 3D sandbox room -> click the terminal -> Abyme zoom tunnel -> logo -> the site
@@ -92,16 +93,15 @@
   <div class="bar__progress" id="scroll-progress" aria-hidden="true"></div>
 </header>
 
-<main>
+<main id="main">
 <!-- ============================================================
      HERO — ethiack-style: headline + 3D scene + CTA + logo strip
      ============================================================ -->
 <section class="hero" id="home">
-  <div class="hero-x__glow" aria-hidden="true"></div>
   <div class="wrap hero-x">
     <div class="hero-x__intro">
       <p class="hero-x__tag"><i aria-hidden="true"></i>STUDENT-RUN // SINCE 2021 // MLRIT HYDERABAD</p>
-      <h1 class="hero-x__lead">LEARN TO CODE.<br>BUILD REAL THINGS.</h1>
+      <h1 class="hero-x__lead"><span class="w" style="--wd:0ms">LEARN</span> <span class="w" style="--wd:45ms">TO</span> <span class="w" style="--wd:90ms">CODE.</span><br><span class="w" style="--wd:150ms">BUILD</span> <span class="w" style="--wd:195ms">REAL</span> <span class="w" style="--wd:240ms">THINGS.</span></h1>
       <p class="hero-x__sub">A student-run coding club at MLRIT. We run hackathons, contests, projects and peer sessions. Everyone is welcome.</p>
       <div class="hero__cta">
         <a class="btn btn--primary" href="#domains">PICK YOUR TRACK <span aria-hidden="true">→</span></a>
@@ -137,7 +137,7 @@
 
     <div class="hero-x__visual">
       <div class="hero-x__visualbar"><span class="win__dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="hero-x__vt">activity — contribution matrix</span><span class="win__meta">LIVE</span></div>
-      <canvas id="led-main" class="led__canvas" role="img" aria-label="Code Club activity matrix"></canvas>
+      <canvas id="led-main" class="led__canvas" role="img" aria-label="Contribution-style activity matrix that scrolls the Code Club message in green cells"></canvas>
     </div>
   </div>
 </section>
@@ -188,7 +188,7 @@
         <span class="kicker">01 // NUMBERS</span>
         <h2 class="sec-title">THE CLUB<br>IN NUMBERS</h2>
       </div>
-      <p class="sec-desc">Members, events, projects and tracks, so far.</p>
+      <p class="sec-desc">Members, events, projects and tracks, so far</p>
     </div>
     <div class="readout" id="readout" aria-label="Club numbers" data-reveal></div>
   </div>
@@ -256,7 +256,7 @@
     <div class="sec-head" data-reveal>
       <div>
         <span class="kicker">JOIN</span>
-        <h2 class="sec-title">JOIN THE CLUB.</h2>
+        <h2 class="sec-title">JOIN THE CLUB</h2>
       </div>
       <p class="sec-desc">No fees. No forms. Walk in, pick a track and start building.</p>
     </div>
@@ -316,16 +316,16 @@
           <span class="win__meta">FORM</span>
         </div>
         <div class="summon">
-          <div class="summon__head"><span class="summon__star" aria-hidden="true">✦</span> SEND A MESSAGE</div>
+          <div class="summon__head">Send a message</div>
           <p class="summon__sub">Tell us what you want to ask. We read every message.</p>
           <div class="field-row">
             <div class="field">
               <label for="cf-name">Name *</label>
-              <input id="cf-name" name="name" type="text" placeholder="Jane Doe" required>
+              <input id="cf-name" name="name" type="text" placeholder="Your name" autocomplete="name" required>
             </div>
             <div class="field">
               <label for="cf-email">Email *</label>
-              <input id="cf-email" name="email" type="email" placeholder="you@mlrit.ac.in" required>
+              <input id="cf-email" name="email" type="email" placeholder="you@mlrit.ac.in" autocomplete="email" required>
             </div>
           </div>
           <div class="field">
@@ -342,7 +342,7 @@
           </div>
           <div class="summon__actions">
             <button class="btn btn--primary" type="submit">SEND MESSAGE <span aria-hidden="true">→</span></button>
-            <span class="summon__note" id="cf-note">Opens your mail app, addressed to codeclub@mlrit.ac.in.</span>
+            <span class="summon__note" id="cf-note" role="status" aria-live="polite">Opens your mail app, addressed to codeclub@mlrit.ac.in.</span>
           </div>
         </div>
       </form>
@@ -412,7 +412,7 @@
     <div class="foot__bottom">
       <span>© 2026 CODE CLUB // MLRIT</span>
       <span>BUILT IN CC-LAB-01</span>
-      <span>MADE BY THE TEAM</span>
+      <span>RUN BY STUDENTS</span>
     </div>
   </div>
 </footer>

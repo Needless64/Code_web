@@ -10,7 +10,7 @@
   --bg-3: #171a14;
   --ink: #f2f4ee;
   --ink-2: #aab1a4;
-  --ink-3: #6f7669;
+  --ink-3: #7d8576;
   --line: rgba(255, 255, 255, 0.10);
   --line-2: rgba(255, 255, 255, 0.20);
   --acc: #66ff00;
@@ -33,7 +33,7 @@
   --bg-3: #e7e4da;
   --ink: #12140f;
   --ink-2: #474c43;
-  --ink-3: #7a8074;
+  --ink-3: #646a5e;
   --line: rgba(18, 20, 15, 0.12);
   --line-2: rgba(18, 20, 15, 0.26);
   --acc: #2c7a10;
@@ -1172,8 +1172,21 @@ body.no-field .deep__fallback { display: block; }
 
 body { font-size: 15px; line-height: 1.6; }
 
+/* ---- skill polish (unslop + ui-ux-pro-max) ---- */
+.tiles__scan { display: none; }
+.tiles__flip--msg { border-color: rgba(180, 255, 130, 0.32); box-shadow: none; }
+.tiles__flip--logo .tiles__flip-back { border-color: rgba(102, 255, 0, 0.18); box-shadow: none; }
+.hero-x__tag i { box-shadow: none; }
+.hero-x__glow { display: none; }
+[data-reveal] { transform: translateY(12px); transition: opacity 0.6s var(--ease) var(--d, 0ms), transform 0.6s var(--ease) var(--d, 0ms); }
+.btn { padding: 12px 20px; }
+.btn--sm { padding: 10px 16px; }
+@media (pointer: coarse) {
+  .btn, .bar__btn, .tab { min-height: 44px; }
+}
+
 /* ---- controls ---- */
-.btn { border-radius: 8px; padding: 13px 20px; }
+.btn { border-radius: 8px; padding: 12px 20px; }
 .btn:hover { transform: none; }
 .btn--primary:hover { background: var(--acc-2); border-color: var(--acc-2); color: var(--acc-ink); }
 .bar { border-bottom-color: var(--line); }
@@ -1353,3 +1366,212 @@ body { font-size: 15px; line-height: 1.6; }
   .tiles__grid { gap: 3px; padding: 3px; }
   .tiles__cell, .tiles__flip { border-radius: 4px; }
 }
+
+/* ---- skill pass 2: accessibility, readability, press states ---- */
+.skip { position: fixed; left: 12px; top: -64px; z-index: 3000; padding: 10px 14px; border-radius: 8px; background: var(--acc); color: var(--acc-ink); font-family: var(--mono); font-size: 12px; transition: top 0.15s var(--ease); }
+.skip:focus { top: 12px; }
+.sec-title, .manifesto__lead, .hero-x__lead, .foot__big, .summon__head { text-wrap: balance; }
+.sec-desc, .manifesto__note, .hero-x__sub { text-wrap: pretty; }
+.btn:active { transform: scale(0.98); }
+.domain:active { transform: translateY(0); }
+.field input, .field select { min-height: 44px; }
+.field label { color: var(--ink-2); }
+@media (max-width: 640px) {
+  body { font-size: 16px; }
+  .sec-desc, .manifesto__note { font-size: 16px; }
+}
+
+/* ============================================================
+   FRONTEND TRINITY PASS — unslop + ui-ux-pro-max + React Bits
+   - Hero scene: the LED matrix runs edge to edge as the hero floor
+     and uses the site palette, not a foreign one.
+   - Title entrance: words settle into place once, text stays
+     readable on first paint and under reduced motion.
+   ============================================================ */
+
+/* Title: bigger silhouette, bottom-aligned so the entrance never clips */
+.hero-x__lead { font-size: clamp(2.4rem, 5.2vw, 4.3rem); line-height: 0.94; }
+.hero-x__lead .w { display: inline-block; transform: translateY(0.36em); transition: transform 0.85s var(--ease) var(--wd, 0ms); }
+.hero-x__lead.in .w { transform: none; }
+.hero-x__tag i { box-shadow: none; }
+
+/* LED matrix: full-bleed dark floor, header bar aligned to the wrap */
+.hero { overflow: hidden; }
+.hero-x__visual {
+  grid-column: 1 / -1;
+  justify-self: start;
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  margin-top: 12px;
+  border-inline: 0;
+  border-bottom: 0;
+  border-radius: 0;
+  border-color: var(--line);
+  background: #0a0b09;
+}
+.hero-x__visualbar {
+  padding: 10px max(20px, calc(50vw - 620px));
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  background: #0a0b09;
+  color: #8d9484;
+}
+.hero-x__visual .led__canvas { background: #0a0b09; }
+.hero-x__visual .win__meta { color: #8d9484; }
+.hero-x__visual .win__dots i { border-color: rgba(255, 255, 255, 0.22); }
+.hero-x__visual .win__dots i:first-child { background: #66ff00; border-color: #66ff00; }
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-x__lead .w { transform: none; transition: none; }
+}
+
+@media (max-width: 640px) {
+  .hero-x__lead { font-size: clamp(2.1rem, 11.5vw, 3rem); }
+}
+
+/* ---- frontend trinity pass 2: calmer tiles, readable archive rows, focus and motion fixes ---- */
+/* Tile wall: keep the bright green letter tiles, drop the outer neon glow */
+.tiles__flip--msg .tiles__flip-front { box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3); }
+.tiles__flip--logo .tiles__flip-back { box-shadow: none; }
+
+/* Archive rows stay readable; hover brings them forward */
+.ev.is-arch { opacity: 0.72; }
+.ev.is-arch:hover, .ev.is-arch:focus-within { opacity: 1; }
+
+/* Terminal hint text: lift contrast on the dark screen */
+.term__hint { color: #838d78; }
+
+/* Focus ring on accent-filled controls uses ink, so it stays visible */
+.btn--primary:focus-visible,
+.bar__btn--join:focus-visible,
+.rail__btn.on:focus-visible,
+.tab[aria-selected="true"]:focus-visible,
+.dock__item.active:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+
+/* Reduced motion: stop the marquee, keep links instant */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .ribbon__track { animation: none; }
+  .dock__item, .domain, .member, .btn, .social__arr { transition: none; }
+}
+
+/* ---- tile wall: logo shows as one unbroken piece through the flipped glass tiles ---- */
+.tiles__logo-art {
+  position: absolute;
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0;
+  transform: scale(0.97);
+  transition: opacity 0.5s ease, transform 0.8s var(--ease);
+}
+.tiles.is-ready .tiles__logo-art { opacity: 1; transform: none; transition-delay: 0.42s; }
+.tiles__logo-art img { display: block; width: 100%; height: 100%; object-fit: contain; filter: brightness(1.12); }
+.tiles__flip--logo .tiles__flip-back {
+  background: linear-gradient(135deg, rgba(102, 255, 0, 0.07), rgba(255, 255, 255, 0.02) 45%, rgba(0, 0, 0, 0) 70%), #0b0d09;
+  border-color: rgba(102, 255, 0, 0.20);
+  box-shadow: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .tiles__logo-art { transition: none; transform: none; }
+}
+
+/* ---- tile wall as one LCD screen: every tile on, image plays across the whole wall ---- */
+.tiles__cell--msg {
+  background: linear-gradient(180deg, #7dff26, #5ce600);
+  border-color: rgba(180, 255, 130, 0.75);
+  transition: background 0.45s ease, border-color 0.45s ease;
+}
+.tiles.is-ready .tiles__cell--msg { background: rgba(255, 255, 255, 0.02); border-color: rgba(255, 255, 255, 0.07); }
+
+.tiles__art {
+  position: absolute;
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0;
+  transform: scale(0.985);
+  transition: opacity 0.5s ease, transform 0.8s var(--ease);
+}
+.tiles.is-ready .tiles__art { opacity: 1; transform: none; }
+.tiles__art img { display: block; width: 100%; height: 100%; object-fit: contain; filter: brightness(1.12); }
+
+/* Tile seams drawn over the image, so the picture reads like an LCD panel */
+.tiles__seams {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  display: none;
+  background-image:
+    repeating-linear-gradient(90deg, transparent 0 var(--tw), #070806 var(--tw) var(--pitch)),
+    repeating-linear-gradient(0deg, transparent 0 var(--tw), #070806 var(--tw) var(--pitch));
+  background-position: var(--pad) var(--pad);
+}
+.tiles.is-ready .tiles__seams { display: block; }
+@media (prefers-reduced-motion: reduce) {
+  .tiles__art { transition: none; transform: none; }
+}
+
+/* ---- tile wall screens: quote -> CODE -> logo, each change flips in a tile wave ---- */
+.tiles__seams { display: block; }
+
+.tiles__quote {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 8% 12%;
+  text-align: center;
+  pointer-events: none;
+  opacity: 0;
+}
+.tiles__quote-t {
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: clamp(1.05rem, 2.5vw, 2.1rem);
+  line-height: 1.22;
+  letter-spacing: -0.01em;
+  color: #8dff4d;
+  max-width: 24ch;
+  text-wrap: balance;
+}
+.tiles__quote-by {
+  font-family: var(--mono);
+  font-weight: 500;
+  font-size: 10.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #a7aea1;
+}
+
+.tiles[data-screen="quote"] .tiles__quote { opacity: 1; }
+.tiles[data-screen="logo"] .tiles__art { opacity: 1; transform: none; }
+.tiles[data-screen="quote"] .tiles__cell--msg,
+.tiles[data-screen="logo"] .tiles__cell--msg { background: rgba(255, 255, 255, 0.02); border-color: rgba(255, 255, 255, 0.07); }
+
+@keyframes lcdCellFlip {
+  0% { transform: perspective(700px) rotateY(0deg); }
+  100% { transform: perspective(700px) rotateY(180deg); }
+}
+@keyframes lcdLayerFlip {
+  0% { opacity: 0; transform: perspective(1400px) rotateY(-70deg) scale(0.96); }
+  55% { opacity: 1; }
+  100% { opacity: 1; transform: perspective(1400px) rotateY(0deg) scale(1); }
+}
+.tiles__grid.is-flip .tiles__cell { animation: lcdCellFlip 0.8s cubic-bezier(0.23, 1, 0.32, 1) var(--fd, 0ms) both; }
+.tiles__grid.is-flip .tiles__art,
+.tiles__grid.is-flip .tiles__quote { animation: lcdLayerFlip 0.75s cubic-bezier(0.23, 1, 0.32, 1) 0.2s both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .tiles__grid.is-flip .tiles__cell,
+  .tiles__grid.is-flip .tiles__art,
+  .tiles__grid.is-flip .tiles__quote { animation: none; }
+}
+
+/* Flip animation only runs on the layer that is showing in the current screen */
+.tiles[data-screen="quote"] .tiles__grid.is-flip .tiles__art,
+.tiles[data-screen="msg"] .tiles__grid.is-flip .tiles__art { animation: none; }
+.tiles[data-screen="msg"] .tiles__grid.is-flip .tiles__quote,
+.tiles[data-screen="logo"] .tiles__grid.is-flip .tiles__quote { animation: none; }

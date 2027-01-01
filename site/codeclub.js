@@ -23,6 +23,16 @@
       logo: '/assets/code-logo.png',
       message: 'CODE'
     },
+    quotes: [
+      { text: 'Talk is cheap. Show me the code.', by: 'Linus Torvalds' },
+      { text: 'Simplicity is prerequisite for reliability.', by: 'Edsger W. Dijkstra' },
+      { text: 'The best way to predict the future is to invent it.', by: 'Alan Kay' },
+      { text: 'First, solve the problem. Then, write the code.', by: 'John Johnson' },
+      { text: 'Make it work, make it right, make it fast.', by: 'Kent Beck' },
+      { text: 'Imagination is more important than knowledge.', by: 'Albert Einstein' },
+      { text: 'Programs must be written for people to read.', by: 'Harold Abelson' },
+      { text: 'Premature optimization is the root of all evil.', by: 'Donald Knuth' }
+    ],
     matrix: {
       seed: 20260306,
       message: 'LEARN TO CODE. BUILD REAL THINGS.',
@@ -47,7 +57,7 @@
       { num: 450, suffix: '+', label: 'Members in the lab' },
       { num: 28, suffix: '+', label: 'Events run' },
       { num: 60, suffix: '+', label: 'Projects shipped' },
-      { num: 4, suffix: '', pad: 2, label: 'Build tracks' }
+      { num: 4, suffix: '', label: 'Build tracks' }
     ],
     domains: [
       {
@@ -915,34 +925,36 @@
     '  N = perturbNormal(N, V, vUV, matID, vPos);',
     '',
     '  // ambient',
-    '  vec3 ambient = vec3(0.012, 0.015, 0.012);',
+    '  vec3 ambSky = vec3(0.030, 0.040, 0.052);',
+    '  vec3 ambGnd = vec3(0.042, 0.034, 0.025);',
+    '  vec3 ambient = mix(ambGnd, ambSky, N.y * 0.5 + 0.5);',
     '  vec3 lit = baseColor * ambient;',
     '',
     '  // key light (directional)',
-    '  vec3 Lk = normalize(vec3(0.25, 0.92, 0.3));',
+    '  vec3 Lk = normalize(vec3(0.35, 0.9, 0.25));',
     '  float NdotLk = max(dot(N, Lk), 0.0);',
     '  vec3 Hk = normalize(Lk + V);',
     '  float NdotHk = max(dot(N, Hk), 0.0);',
     '  float NdotV = max(dot(N, V), 0.0);',
     '  vec3 Fk = fresnelSchlick(NdotV, F0);',
     '  vec3 kDiffuse = (1.0 - Fk) * (1.0 - metallic);',
-    '  lit += baseColor * kDiffuse * vec3(0.95, 0.93, 0.86) * NdotLk * 0.22;',
+    '  lit += baseColor * kDiffuse * vec3(1.0, 0.86, 0.70) * NdotLk * 0.32;',
     '  float Dk = GGX_D(NdotHk, roughness);',
     '  float Vk = GGX_V(NdotV, NdotLk, roughness);',
     '  vec3 specK = Fk * Dk * Vk * 0.5;',
-    '  lit += vec3(0.95, 0.93, 0.86) * specK * 0.5;',
+    '  lit += vec3(1.0, 0.86, 0.70) * specK * 0.45;',
     '',
     '  // fill light',
-    '  vec3 Lf = normalize(vec3(-0.7, 0.35, 0.55));',
+    '  vec3 Lf = normalize(vec3(0.85, 0.30, 0.42));',
     '  float NdotLf = max(dot(N, Lf), 0.0);',
     '  vec3 Hf = normalize(Lf + V);',
     '  float NdotHf = max(dot(N, Hf), 0.0);',
     '  vec3 Ff = fresnelSchlick(NdotV, F0);',
-    '  lit += baseColor * kDiffuse * vec3(0.34, 0.44, 0.52) * NdotLf * 0.12;',
+    '  lit += baseColor * kDiffuse * vec3(0.42, 0.58, 0.85) * NdotLf * 0.18;',
     '  float Df = GGX_D(NdotHf, roughness);',
     '  float Vf = GGX_V(NdotV, NdotLf, roughness);',
     '  vec3 specF = Ff * Df * Vf * 0.5;',
-    '  lit += vec3(0.34, 0.44, 0.52) * specF * 0.3;',
+    '  lit += vec3(0.42, 0.58, 0.85) * specF * 0.35;',
     '',
     '  // point lights',
     '  for (int i = 0; i < 5; i++) {',
@@ -1073,7 +1085,7 @@
       solid: [0, 0, 56, 56], floor: [64, 0, 64, 64], wall: [136, 0, 64, 96], wood: [208, 0, 64, 64],
       rack: [280, 0, 64, 96], rug: [352, 0, 64, 64], posterA: [64, 72, 80, 104], posterB: [152, 72, 80, 104],
       posterC: [240, 72, 64, 104], logo: [352, 144, 128, 80], screen: [64, 184, 256, 160],
-      shadow: [0, 360, 64, 64]
+      shadow: [0, 360, 64, 64], tv: [320, 232, 192, 120]
     };
     function uvOf(r) { return [r[0] / ATLAS, (r[1] + r[3]) / ATLAS, (r[0] + r[2]) / ATLAS, r[1] / ATLAS]; }
     var UV = {};
@@ -1160,6 +1172,19 @@
       a.fillStyle = '#b8ff80'; a.font = 'bold 26px monospace'; a.fillText('CC', 416, 180);
       a.fillStyle = '#eaffd6'; a.font = 'bold 9px monospace'; a.fillText('CODE CLUB', 416, 205);
       a.fillStyle = '#66ff00'; a.font = '8px monospace'; a.fillText('MLRIT', 416, 155);
+      a.textAlign = 'left'; a.textBaseline = 'alphabetic';
+      // TV screen labels: 3x2 grid for the hanging sets
+      var tvLabels = [['HACK','ATHONS'],['WORK','SHOPS'],['OPEN','SOURCE'],['CODE','CONTESTS'],['MENTOR','SHIP'],['LAB','ACCESS']];
+      a.fillStyle = '#000000'; a.fillRect(320, 232, 192, 120);
+      for (var tvi = 0; tvi < 6; tvi++) {
+        var tc = tvi % 3, tr = Math.floor(tvi / 3);
+        var tx0 = 320 + tc * 64, ty0 = 232 + tr * 60;
+        a.fillStyle = '#03140a'; a.fillRect(tx0, ty0, 64, 60);
+        a.strokeStyle = '#66ff00'; a.lineWidth = 1; a.strokeRect(tx0 + 2.5, ty0 + 2.5, 59, 55);
+        a.fillStyle = '#b8ff80'; a.font = 'bold 15px monospace'; a.textAlign = 'center'; a.textBaseline = 'middle';
+        a.fillText(tvLabels[tvi][0], tx0 + 32, ty0 + 22);
+        a.fillText(tvLabels[tvi][1], tx0 + 32, ty0 + 40);
+      }
       a.textAlign = 'left'; a.textBaseline = 'alphabetic';
       // soft round contact shadow: white tile, black gradient centre -> edge
       a.fillStyle = '#ffffff'; a.fillRect(0, 360, 64, 64);
@@ -1354,16 +1379,17 @@
 
     // ---- geometry: pos3 nor3 col3 uv2 emi1 spec1 = 13 floats ----
     var C = {
-      floor: [0.60, 0.68, 0.56], wall: [0.58, 0.64, 0.54], ceil: [0.16, 0.19, 0.15],
+      floor: [0.52, 0.56, 0.57], wall: [0.66, 0.63, 0.57], ceil: [0.14, 0.16, 0.15],
       desk: [0.68, 0.62, 0.5], dark: [0.17, 0.2, 0.15], trim: [0.36, 0.42, 0.32],
       acc: [0.42, 1.0, 0.18], acc2: [0.78, 1.0, 0.62], leaf: [0.2, 0.5, 0.14], leaf2: [0.32, 0.72, 0.2],
       pot: [0.36, 0.31, 0.24], book1: [0.5, 0.95, 0.3], book2: [0.72, 0.75, 0.66], book3: [0.3, 0.6, 0.25],
       led: [0.45, 1.0, 0.2], white: [0.88, 0.9, 0.84], rug: [1, 1, 1], screen: [1, 1, 0.96],
-      poster: [0.95, 0.95, 0.9], cable: [0.12, 0.14, 0.11], metal: [0.42, 0.46, 0.4]
+      poster: [0.95, 0.95, 0.9], cable: [0.12, 0.14, 0.11], metal: [0.42, 0.46, 0.4],
+      cub: [0.18, 0.27, 0.2]
     };
-    var V = [];
+    var V = [], Vout = V;
     function pushV(x, y, z, nx, ny, nz, c, uv, emi, spec) {
-      V.push(x, y, z, nx, ny, nz, c[0], c[1], c[2], uv[0], uv[1], emi, spec);
+      Vout.push(x, y, z, nx, ny, nz, c[0], c[1], c[2], uv[0], uv[1], emi, spec);
     }
     function quad(a, b, c, d, n, col, uvRect, emi, spec) {
       var r = uvRect || UV.solid;
@@ -1544,7 +1570,7 @@
       box(-RX + 0.09, 1.4, -6, 0.08, 0.05, 0.01, [0.3,0.3,0.3], UV.solid, 0, 0);
       // window on right wall (with curtains)
       box(RX - 0.08, 1.6, 7, 0.16, 2.0, 2.8, [0.15,0.18,0.22], UV.solid, 0, 0.1);
-      box(RX - 0.07, 1.6, 7, 0.14, 1.95, 2.7, [0.85,0.82,0.78], UV.solid, 0, 0.05);
+      box(RX - 0.07, 1.6, 7, 0.14, 1.95, 2.7, [0.55, 0.70, 0.95], UV.solid, 0.55, 0.2);
       box(RX - 0.06, 1.6, 8.35, 0.12, 1.9, 0.05, [0.45,0.4,0.35], UV.solid, 0, 0.05);
       box(RX - 0.06, 1.6, 5.65, 0.12, 1.9, 0.05, [0.45,0.4,0.35], UV.solid, 0, 0.05);
       box(RX - 0.06, 2.6, 7, 0.12, 0.05, 2.65, [0.45,0.4,0.35], UV.solid, 0, 0.05);
@@ -1765,6 +1791,10 @@
         var mx0 = pcPts[pcm][0], mz0 = pcPts[pcm][1];
         // desk block
         box(mx0, 0.42, mz0, 1.25, 0.82, 0.8, C.desk, UV.wood, 0, 0.25);
+        // cubicle partitions: back and two sides (green-lit 90s cubicles)
+        box(mx0, 0.72, mz0 - 0.52, 1.42, 1.44, 0.06, C.cub, UV.solid, 0, 0.12);
+        box(mx0 - 0.70, 0.72, mz0 + 0.05, 0.06, 1.44, 1.14, C.cub, UV.solid, 0, 0.12);
+        box(mx0 + 0.70, 0.72, mz0 + 0.05, 0.06, 1.44, 1.14, C.cub, UV.solid, 0, 0.12);
         // monitor on the desk
         box(mx0, 1.12, mz0 - 0.05, 0.8, 0.55, 0.08, [0.06,0.06,0.07], UV.solid, 0, 0.3);
         // lit screen
@@ -1797,10 +1827,77 @@
       }
     }
     var targetPc = pcPts.length ? pcPts[Math.floor(Math.random() * pcPts.length)] : null;
+    var dynV = [];
+    function tp(st, lx, ly, lz) {
+      var y1 = ly * st.cp - lz * st.sp, z1 = ly * st.sp + lz * st.cp;
+      var x2 = lx * st.cy + z1 * st.sy, z2 = -lx * st.sy + z1 * st.cy;
+      return [st.x + x2, st.y + y1, st.z + z2];
+    }
+    function tquad(st, pts, col, uvRect, emi, spec) {
+      var P = [], i;
+      for (i = 0; i < 4; i++) P.push(tp(st, pts[i][0], pts[i][1], pts[i][2]));
+      var ux = P[1][0] - P[0][0], uy = P[1][1] - P[0][1], uz = P[1][2] - P[0][2];
+      var vx = P[2][0] - P[0][0], vy = P[2][1] - P[0][1], vz = P[2][2] - P[0][2];
+      var nx = uy * vz - uz * vy, ny = uz * vx - ux * vz, nz = ux * vy - uy * vx;
+      var l = Math.sqrt(nx * nx + ny * ny + nz * nz) || 1;
+      quad(P[0], P[1], P[2], P[3], [nx / l, ny / l, nz / l], col, uvRect, emi, spec);
+    }
+    function tbox(st, w, h, d, col, uvRect, emi, spec) {
+      var hw = w / 2, hh = h / 2, hd = d / 2;
+      tquad(st, [[-hw, -hh, hd], [hw, -hh, hd], [hw, hh, hd], [-hw, hh, hd]], col, uvRect, emi, spec);
+      tquad(st, [[hw, -hh, -hd], [-hw, -hh, -hd], [-hw, hh, -hd], [hw, hh, -hd]], col, uvRect, emi, spec);
+      tquad(st, [[hw, -hh, hd], [hw, -hh, -hd], [hw, hh, -hd], [hw, hh, hd]], col, uvRect, emi, spec);
+      tquad(st, [[-hw, -hh, -hd], [-hw, -hh, hd], [-hw, hh, hd], [-hw, hh, -hd]], col, uvRect, emi, spec);
+      tquad(st, [[-hw, hh, hd], [hw, hh, hd], [hw, hh, -hd], [-hw, hh, -hd]], col, uvRect, emi, spec);
+      tquad(st, [[-hw, -hh, -hd], [hw, -hh, -hd], [hw, -hh, hd], [-hw, -hh, hd]], col, uvRect, emi, spec);
+    }
+    function buildDynamic(t, eye) {
+      dynV.length = 0;
+      Vout = dynV;
+      var k, i;
+      // Cubicle Sea: green light grows across the cubicles desk by desk
+      for (k = 0; k < pcPts.length; k++) {
+        var cxp = pcPts[k][0], czp = pcPts[k][1];
+        var g = Math.max(0, Math.min(1, (t - 0.25 - k * 0.13) / 0.7));
+        g = g * g * (3 - 2 * g);
+        if (g > 0.02) {
+          var hw = 0.62 * g;
+          quad([cxp - hw, 1.39, czp - 0.482], [cxp + hw, 1.39, czp - 0.482],
+               [cxp + hw, 1.45, czp - 0.482], [cxp - hw, 1.45, czp - 0.482],
+               [0, 0, 1], C.acc, UV.solid, 1.9, 0);
+        }
+      }
+      // Wired Sets: six graphite TVs hang from separate ceiling points around the room
+      var tvSpots = [[-5.2, -4.6], [5.2, -4.8], [-6.2, 2.6], [6.2, 3.4], [-2.6, 6.6], [3.4, 6.2]];
+      for (i = 0; i < 6; i++) {
+        var spot = tvSpots[i];
+        var a = i * 1.05 + 0.4;
+        var L = 1.9 + (i % 2) * 0.2;
+        var sw = 0.16 + 0.06 * Math.sin(t * 0.85 + i * 1.7) + 0.02 * Math.sin(t * 1.9 + i);
+        var tvx = spot[0] + Math.cos(a) * L * Math.sin(sw);
+        var tvz = spot[1] + Math.sin(a) * L * Math.sin(sw);
+        var tvy = WH - 0.1 - L * Math.cos(sw);
+        var dx = eye[0] - tvx, dz = eye[2] - tvz;
+        var hd = Math.sqrt(dx * dx + dz * dz) || 1;
+        var yaw = Math.atan2(dx, dz), pit = Math.atan2(tvy - eye[1], hd);
+        var st = { x: tvx, y: tvy, z: tvz, sy: Math.sin(yaw), cy: Math.cos(yaw), sp: Math.sin(pit), cp: Math.cos(pit) };
+        // wire from the pivot to the top of the set
+        var top = tp(st, 0, 0.34, 0);
+        rod(spot[0], WH - 0.1, spot[1], top[0], top[1], top[2], 0.012, 5, [0.1, 0.1, 0.11], UV.solid, 0, 0.3);
+        // graphite TV body
+        tbox(st, 0.86, 0.66, 0.46, [0.16, 0.17, 0.19], UV.solid, 0, 0.35);
+        // emissive screen with its own feature label
+        var tc = i % 3, tr = Math.floor(i / 3);
+        var uvr = uvOf([320 + tc * 64, 232 + tr * 60, 64, 60]);
+        tquad(st, [[-0.36, -0.26, 0.24], [0.36, -0.26, 0.24], [0.36, 0.26, 0.24], [-0.36, 0.26, 0.24]], [1, 1, 1], uvr, 1.15, 0.9);
+      }
+      Vout = V;
+    }
     buildRoom();
     var buf = gl.createBuffer();
     gl.bindBuffer(gl.ARRAY_BUFFER, buf);
     gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(V), gl.STATIC_DRAW);
+    var tvBuf = gl.createBuffer();
     var qbuf = gl.createBuffer();
     gl.bindBuffer(gl.ARRAY_BUFFER, qbuf);
     gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
@@ -1817,11 +1914,13 @@
     // point lights: screen glow, recessed can lights (8), pendant over desk, rack LEDs, idle monitor
     var LP = [
       0.0, 1.85, -4.55,
-      -7.1, 1.6, -2.4, 6.4, 1.7, 1.75
+      -7.1, 1.6, -2.4, 6.4, 1.7, 1.75,
+      0.0, 4.4, 1.0, 7.4, 2.4, 7.0
     ];
     var LC = [
       0.35, 0.8, 0.25,
-      0.2, 0.5, 0.12, 0.16, 0.32, 0.22
+      0.2, 0.5, 0.12, 0.16, 0.32, 0.22,
+      0.5, 0.37, 0.24, 0.28, 0.42, 0.66
     ];
 
     // ---- post-processing: targets + shaders ----
@@ -1989,7 +2088,7 @@
       if (targetBtn) targetBtn.onclick = null;
       if (mapCv && mapCv.parentNode) mapCv.parentNode.removeChild(mapCv);
       dropTargets();
-      gl.deleteTexture(tex); gl.deleteBuffer(buf); gl.deleteBuffer(qbuf);
+      gl.deleteTexture(tex); gl.deleteBuffer(buf); gl.deleteBuffer(qbuf); gl.deleteBuffer(tvBuf);
     }
     function openSys() {
       if (dead) return;
@@ -2119,6 +2218,17 @@
       gl.uniform3fv(U.lp, LP);
       gl.uniform3fv(U.lc, LC);
       gl.drawArrays(gl.TRIANGLES, 0, V.length / 13);
+      // dynamic pass: cubicle glow + swinging TV sets
+      buildDynamic(now / 1000, eye);
+      gl.bindBuffer(gl.ARRAY_BUFFER, tvBuf);
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(dynV), gl.DYNAMIC_DRAW);
+      gl.enableVertexAttribArray(A.pos); gl.vertexAttribPointer(A.pos, 3, gl.FLOAT, false, 52, 0);
+      gl.enableVertexAttribArray(A.nor); gl.vertexAttribPointer(A.nor, 3, gl.FLOAT, false, 52, 12);
+      gl.enableVertexAttribArray(A.col); gl.vertexAttribPointer(A.col, 3, gl.FLOAT, false, 52, 24);
+      gl.enableVertexAttribArray(A.uv); gl.vertexAttribPointer(A.uv, 2, gl.FLOAT, false, 52, 36);
+      gl.enableVertexAttribArray(A.emi); gl.vertexAttribPointer(A.emi, 1, gl.FLOAT, false, 52, 44);
+      gl.enableVertexAttribArray(A.spec); gl.vertexAttribPointer(A.spec, 1, gl.FLOAT, false, 52, 48);
+      gl.drawArrays(gl.TRIANGLES, 0, dynV.length / 13);
       gl.disable(gl.BLEND);
       if (postOK) {
         gl.disable(gl.DEPTH_TEST);
@@ -2354,6 +2464,7 @@
       boot.setAttribute('aria-hidden', 'true');
       document.body.classList.remove('booting');
       session('cc_booted', '1');
+      revealHeroLead();
     }
     if (session('cc_booted') && !force) { hideBoot(); return; }
     if (reducedMotion()) { hideBoot(); return; }
@@ -4170,15 +4281,15 @@
     function validEmail(v) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v); }
     [name, email].forEach(function (el) {
       if (!el) return;
-      el.addEventListener('input', function () { el.classList.remove('bad'); });
+      el.addEventListener('input', function () { el.classList.remove('bad'); el.removeAttribute('aria-invalid'); });
     });
     form.addEventListener('submit', function (e) {
       e.preventDefault();
-      if (name) name.classList.remove('bad');
-      if (email) email.classList.remove('bad');
+      if (name) { name.classList.remove('bad'); name.removeAttribute('aria-invalid'); }
+      if (email) { email.classList.remove('bad'); email.removeAttribute('aria-invalid'); }
       var ok = true;
-      if (!name || name.value.trim().length < 2) { ok = false; if (name) name.classList.add('bad'); }
-      if (!email || !validEmail(email.value.trim())) { ok = false; if (email) email.classList.add('bad'); }
+      if (!name || name.value.trim().length < 2) { ok = false; if (name) { name.classList.add('bad'); name.setAttribute('aria-invalid', 'true'); } }
+      if (!email || !validEmail(email.value.trim())) { ok = false; if (email) { email.classList.add('bad'); email.setAttribute('aria-invalid', 'true'); } }
       if (!ok) {
         sfx.nope();
         setNote('Check the marked fields: name and a valid email are needed.', false);
@@ -4223,9 +4334,9 @@
     // Big tiles. The message needs 1 gap column between letters, so the number
     // of visible letters follows the column count: 4 on desktop, 2 on tablet, 1 on phone.
     function cfgFor(w) {
-      if (w < 640) return { cols: 5, rows: 5, lw: 5, lh: 3 };
-      if (w < 1024) return { cols: 8, rows: 5, lw: 7, lh: 4 };
-      return { cols: 12, rows: 6, lw: 9, lh: 5 };
+      if (w < 640) return { cols: 5, rows: 5 };
+      if (w < 1024) return { cols: 8, rows: 5 };
+      return { cols: 12, rows: 6 };
     }
 
     var img = new Image();
@@ -4234,22 +4345,44 @@
     img.onerror = function () { imgReady = true; render(); };
     img.src = LOGO;
 
-    var io = null, started = false, key = '', tA = null, tB = null;
+    var QUOTES = (DATA.quotes && DATA.quotes.length) ? DATA.quotes : [{ text: 'Talk is cheap. Show me the code.', by: 'Linus Torvalds' }];
+    var phases = ['quote', 'msg', 'logo'];
+    var DUR = { quote: 4200, msg: 1700, logo: 7000 };
+    var io = null, started = false, key = '', tP = null;
+    var qT = null, qBy = null, lastQ = -1, step = 0;
 
     function clearTimers() {
-      if (tA) { clearTimeout(tA); tA = null; }
-      if (tB) { clearTimeout(tB); tB = null; }
+      if (tP) { clearTimeout(tP); tP = null; }
     }
     function wipe() {
       clearTimers();
       if (io) { io.disconnect(); io = null; }
     }
-    // message (no is-ready) -> flip to logo (is-ready) -> later back to message -> flip again
-    function cycle() {
+    function nextQuote() {
+      var n = QUOTES.length, k = lastQ;
+      if (n > 1) { while (k === lastQ) k = Math.floor(Math.random() * n); }
+      else k = 0;
+      lastQ = k;
+      if (qT) qT.textContent = QUOTES[k].text;
+      if (qBy) qBy.textContent = '\u2014 ' + QUOTES[k].by;
+    }
+    function flip() {
+      grid.classList.remove('is-flip');
+      void grid.offsetWidth;
+      grid.classList.add('is-flip');
+    }
+    function show(p, animate) {
+      if (p === 'quote') nextQuote();
+      sec.setAttribute('data-screen', p);
+      if (animate) flip(); else grid.classList.remove('is-flip');
+    }
+    // quote -> CODE tiles -> logo -> next quote ...
+    function runPhase(i, animate) {
       clearTimers();
-      sec.classList.remove('is-ready');
-      tA = setTimeout(function () { sec.classList.add('is-ready'); }, 1200);
-      tB = setTimeout(cycle, 9000);
+      step = i % phases.length;
+      var p = phases[step];
+      show(p, animate);
+      tP = setTimeout(function () { runPhase(step + 1, true); }, DUR[p]);
     }
 
     function render() {
@@ -4260,11 +4393,9 @@
       key = k;
       wipe();
       started = false;
-      sec.classList.remove('is-ready');
+      grid.classList.remove('is-flip');
+      sec.setAttribute('data-screen', 'msg');
       grid.style.setProperty('--cols', cfg.cols);
-
-      var c0 = Math.round((cfg.cols - cfg.lw) / 2);
-      var r0 = Math.round((cfg.rows - cfg.lh) / 2);
 
       // message glyph cells: 3 wide x 5 tall, 1 gap column between letters
       var MW = 3, MH = 5, MC = 4;
@@ -4283,73 +4414,49 @@
           }
         }
       }
-      var mask = {};
-      var r, c, i, b, ok = false;
-      try {
-        // Sample the logo at 4x the tile count and average each block, so the
-        // bigger tiles still show a clean <CODE> mark.
-        var S = 4, sw = cfg.lw * S, sh = cfg.lh * S;
-        var cv = document.createElement('canvas');
-        cv.width = sw; cv.height = sh;
-        var cx = cv.getContext('2d');
-        cx.drawImage(img, 0, 0, sw, sh);
-        var data = cx.getImageData(0, 0, sw, sh).data;
-        ok = !!data.length;
-        for (r = 0; r < cfg.lh; r++) {
-          for (c = 0; c < cfg.lw; c++) {
-            var sum = 0;
-            for (var yy = 0; yy < S; yy++) {
-              for (var xx = 0; xx < S; xx++) {
-                i = (((r * S + yy) * sw) + (c * S + xx)) * 4;
-                sum += data[i + 1] * (data[i + 3] / 255);
-              }
-            }
-            if (sum / (S * S) > 30) mask[r + '.' + c] = 1;
-          }
-        }
-      } catch (e) { ok = false; }
-      if (!ok || !img.naturalWidth) {
-        for (r = 0; r < cfg.lh; r++) for (c = 0; c < cfg.lw; c++) mask[r + '.' + c] = 1;
-      }
+      // All tiles stay on and act as one LCD screen. The wall fits one image
+      // over the whole grid at its own shape, then draws the tile seams above
+      // it. Any image plays across the wall as one picture, with no tiles
+      // switched off and no pieces fitted into squares.
+      var cs = getComputedStyle(grid);
+      var pad = parseFloat(cs.paddingLeft) || 0;
+      var gap = parseFloat(cs.columnGap) || parseFloat(cs.gap) || 0;
+      var W = grid.clientWidth || window.innerWidth || 1000;
+      var tileW = (W - 2 * pad - (cfg.cols - 1) * gap) / cfg.cols;
+      if (!(tileW > 0)) tileW = 80;
+      var tileH = tileW;
+      var H = 2 * pad + cfg.rows * tileH + (cfg.rows - 1) * gap;
+      var iw = img.naturalWidth || 1, ih = img.naturalHeight || 1;
+      var fit = Math.min((W * 0.88) / iw, (H * 0.88) / ih);
+      var lw = iw * fit, lh = ih * fit;
+      var lx = (W - lw) / 2, ly = (H - lh) / 2;
 
-      var size = (cfg.lw * 100) + '% ' + (cfg.lh * 100) + '%';
       var html = '';
+      var r, c;
       for (r = 0; r < cfg.rows; r++) {
         for (c = 0; c < cfg.cols; c++) {
-          var lr = r - r0, lc = c - c0;
-          var isLogo = lr >= 0 && lr < cfg.lh && lc >= 0 && lc < cfg.lw && mask[lr + '.' + lc];
           var mMy = r - mr0, mMyCol = c - mc0;
           var isMsg = mMy >= 0 && mMy < MH && mMyCol >= 0 && mMyCol < msgW && msgMap[mMy + '.' + mMyCol];
-          if (isLogo || isMsg) {
-            var d, back = '';
-            if (isLogo) {
-              var px = cfg.lw > 1 ? (lc / (cfg.lw - 1)) * 100 : 0;
-              var py = cfg.lh > 1 ? (lr / (cfg.lh - 1)) * 100 : 0;
-              d = lc * 55 + lr * 28;
-              back = '<span class="tiles__slice" style="background-size:' + size + ';background-position:' + px.toFixed(3) + '% ' + py.toFixed(3) + '%"></span>';
-            } else {
-              d = mMyCol * 55 + mMy * 28;
-            }
-            html += '<span class="tiles__flip' + (isLogo ? ' tiles__flip--logo' : '') + (isMsg ? ' tiles__flip--msg' : '') + '" style="--d:' + d + 'ms">' +
-              '<span class="tiles__flip-in">' +
-                '<span class="tiles__flip-front"></span>' +
-                '<span class="tiles__flip-back">' + back + '</span>' +
-              '</span></span>';
-          } else {
-            html += '<span class="tiles__cell"></span>';
-          }
+          html += '<span class="tiles__cell' + (isMsg ? ' tiles__cell--msg' : '') + '" style="--fd:' + (c * 45 + r * 22) + 'ms"></span>';
         }
       }
+      html += '<span class="tiles__quote" aria-hidden="true"><span class="tiles__quote-t"></span><span class="tiles__quote-by"></span></span>';
+      html += '<span class="tiles__art" aria-hidden="true" style="left:' + lx.toFixed(2) + 'px;top:' + ly.toFixed(2) + 'px;width:' + lw.toFixed(2) + 'px;height:' + lh.toFixed(2) + 'px"><img src="' + LOGO + '" alt=""></span>';
+      html += '<span class="tiles__seams" aria-hidden="true" style="--pad:' + pad + 'px;--tw:' + tileW.toFixed(2) + 'px;--pitch:' + (tileW + gap).toFixed(2) + 'px"></span>';
       grid.innerHTML = html;
+      qT = grid.querySelector('.tiles__quote-t');
+      qBy = grid.querySelector('.tiles__quote-by');
+      lastQ = -1;
 
       if (reducedMotion() || !('IntersectionObserver' in window)) {
-        sec.classList.add('is-ready');
+        nextQuote();
+        sec.setAttribute('data-screen', 'logo');
         return;
       }
       io = new IntersectionObserver(function (entries) {
         entries.forEach(function (en) {
           if (en.isIntersecting) {
-            if (!started) { started = true; cycle(); }
+            if (!started) { started = true; runPhase(0, true); }
           } else {
             started = false;
             clearTimers();
@@ -4364,6 +4471,13 @@
       clearTimeout(rz);
       rz = setTimeout(render, 160);
     });
+  }
+
+  // React Bits title entrance: words settle into place once the intro is gone.
+  function revealHeroLead() {
+    var h = document.querySelector('.hero-x__lead');
+    if (!h) return;
+    requestAnimationFrame(function () { h.classList.add('in'); });
   }
 
   // ---------- init ----------
