@@ -1,0 +1,1 @@
+import{c as e}from"./showTimeline-Bp63AMPH.js";import{U as t,bn as n}from"./three-vendor-DI2X69gp.js";var r=3.2,i=6.6,a=-.46,o=e=>Math.max(0,e-16)*.2,s=o(80),c={beat:e(),grip:new n,angle:0,world:{ambient:new t,fog:new t,under:new t,weight:0},cut:0},l=(e=new n)=>e.set(Math.sin(a)*i,r,Math.cos(a)*i);export{l as a,i,s as n,o,a as r,c as s,r as t};

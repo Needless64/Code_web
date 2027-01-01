@@ -1,0 +1,8 @@
+# Temp / heavy / local-only
+.freebuff/
+.cloud-attachments/
+recon/
+recon/.chrome-*/
+*.log
+.DS_Store
+Thumbs.db

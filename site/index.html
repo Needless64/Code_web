@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#070806">
+<title>Code Club // MLRIT — Where curiosity compiles into reality</title>
+<meta name="description" content="Code Club MLRIT is a student-run engineering lab at MLR Institute of Technology, Hyderabad. Hackathons, coding contests, open-source projects and peer tech sessions in room CC-LAB-01.">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="stylesheet" href="/fonts/cc/cc-fonts.css">
+<link rel="stylesheet" href="/codeclub.css">
+</head>
+<body class="booting">
+
+<!-- ============================================================
+     INTRO — first screen: 3D sandbox room -> click the terminal -> Abyme zoom tunnel -> logo -> the site
+     Phase 1: WebGL 3D lab room. Drag to look, walk with WASD/arrows or the pad, click the ENTER THE LAB button (fixed on screen) or the terminal on the monitor.
+     Phase 2: the room fades into the zoom tunnel; the dot-matrix Code Club logo rushes out of it, flashes, then the site follows.
+     ============================================================ -->
+<div id="boot" class="intro" role="dialog" aria-modal="true" aria-label="Code Club MLRIT intro">
+  <div class="intro__sandbox" id="intro-sandbox">
+    <canvas id="sandbox-canvas" class="intro__scanvas" aria-hidden="true"></canvas>
+    <div class="wrap intro__hud">
+      <div class="intro__top">
+        <span class="kicker">CC-LAB-01 // SANDBOX</span>
+        <span class="intro__note" aria-hidden="true">DRAG TO LOOK // WASD / ARROWS TO WALK</span>
+      </div>
+      <div class="intro__now is-new" id="game-now">
+        <span class="intro__k">OBJECTIVE <b>01</b> / 01</span>
+        <b class="intro__ev" id="game-goal">APPROACH THE MONITOR TO ENTER THE CLUB</b>
+        <span class="intro__meta" id="game-hint">SYSTEM // — M</span>
+      </div>
+    </div>
+    <button id="sandbox-target" class="sbox__target" type="button" aria-label="Enter the CC-OS lab"><i aria-hidden="true"></i>ENTER THE LAB <span>→</span></button>
+    <div class="sbox__pad" id="sandbox-pad" aria-hidden="true">
+      <button type="button" data-move="f" aria-label="Walk forward">▲</button>
+      <div>
+        <button type="button" data-move="l" aria-label="Walk left">◀</button>
+        <button type="button" data-move="b" aria-label="Walk back">▼</button>
+        <button type="button" data-move="r" aria-label="Walk right">▶</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="intro__tunnel" id="intro-tunnel" hidden>
+    <canvas id="tunnel-canvas" class="intro__tcanvas" aria-hidden="true"></canvas>
+  </div>
+
+  <div class="intro__logo" id="intro-logo-wrap" hidden>
+    <canvas id="intro-logo" class="intro__logo-canvas" role="img" aria-label="Code Club logo"></canvas>
+  </div>
+
+  <button id="boot-skip" class="boot__skip" type="button">SKIP INTRO [ESC]</button>
+</div>
+
+<!-- ============================================================
+     MENU BAR — Meter-style OS bar with working menus
+     ============================================================ -->
+<header class="bar" id="bar">
+  <div class="bar__inner">
+    <div class="bar__left">
+      <div class="menu" id="menu-file">
+        <button class="bar__item menu__btn" type="button" aria-expanded="false" aria-haspopup="true" data-menu="menu-file">File</button>
+        <div class="menu__drop" role="menu">
+          <a role="menuitem" href="#domains">Tracks</a>
+          <a role="menuitem" href="#events">Events</a>
+          <a role="menuitem" href="#terminal">Terminal</a>
+          <button role="menuitem" type="button" data-action="copy-email">Copy club email <span>@</span></button>
+        </div>
+      </div>
+      <div class="menu" id="menu-view">
+        <button class="bar__item menu__btn" type="button" aria-expanded="false" aria-haspopup="true" data-menu="menu-view">View</button>
+        <div class="menu__drop" role="menu">
+          <button role="menuitem" type="button" data-action="theme">Lights off / on <span>T</span></button>
+          <button role="menuitem" type="button" data-action="reboot">Replay boot screen <span>R</span></button>
+          <a role="menuitem" href="#readme">About the club</a>
+          <a role="menuitem" href="#contact">Contact us</a>
+        </div>
+      </div>
+      <button class="bar__item bar__theme" id="theme-toggle" type="button" title="Switch lab lights (T)">Theme <kbd>T</kbd></button>
+    </div>
+    <a class="bar__logo" href="#home" aria-label="Code Club MLRIT — home">
+      <span class="bar__mark">CC</span>
+      <span class="bar__name">CODE CLUB <i>//</i> MLRIT</span>
+    </a>
+    <div class="bar__right">
+      <span class="bar__clock" id="clock" aria-hidden="true">--:--:-- IST</span>
+      <button class="bar__btn" id="sfx-toggle" type="button" aria-pressed="true" title="Toggle sound effects">SFX ON</button>
+      <a class="bar__btn bar__btn--join" href="#contact">JOIN US</a>
+    </div>
+  </div>
+  <div class="bar__progress" id="scroll-progress" aria-hidden="true"></div>
+</header>
+
+<main>
+<!-- ============================================================
+     HERO — ethiack-style: headline + 3D scene + CTA + logo strip
+     ============================================================ -->
+<section class="hero" id="home">
+  <div class="hero-x__glow" aria-hidden="true"></div>
+  <div class="wrap hero-x">
+    <div class="hero-x__intro">
+      <p class="hero-x__tag"><i aria-hidden="true"></i>STUDENT-RUN // SINCE 2021 // MLRIT HYDERABAD</p>
+      <h1 class="hero-x__lead">LEARN TO CODE.<br>BUILD REAL THINGS.</h1>
+      <p class="hero-x__sub">A student-run coding club at MLRIT. We run hackathons, contests, projects and peer sessions. Everyone is welcome.</p>
+      <div class="hero__cta">
+        <a class="btn btn--primary" href="#domains">PICK YOUR TRACK <span aria-hidden="true">→</span></a>
+        <a class="btn" href="#contact">JOIN THE CLUB</a>
+      </div>
+    </div>
+
+    <aside class="hero-x__rail" aria-label="Lab status">
+      <article class="win notice">
+        <div class="win__bar">
+          <span class="win__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="win__title">notice board</span>
+          <span class="win__meta" id="notice-count">[ 0 ]</span>
+        </div>
+        <ul class="notice__list" id="notice-list"></ul>
+      </article>
+      <article class="win invite">
+        <div class="win__bar">
+          <span class="win__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="win__title">join the club</span>
+          <span class="win__meta">OPEN</span>
+        </div>
+        <div class="invite__body">
+          <p class="invite__t">No fees. No forms. Walk in, pick a track and start building.</p>
+          <a class="btn btn--sm btn--primary" href="#contact">JOIN THE CLUB <span aria-hidden="true">→</span></a>
+        </div>
+      </article>
+      <div class="led__foot">
+        <span>CC-LAB-01</span>
+        <span id="led-now">OPEN LAB // WED 5:30 PM</span>
+      </div>
+    </aside>
+
+    <div class="hero-x__visual">
+      <div class="hero-x__visualbar"><span class="win__dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="hero-x__vt">activity — contribution matrix</span><span class="win__meta">LIVE</span></div>
+      <canvas id="led-main" class="led__canvas" role="img" aria-label="Code Club activity matrix"></canvas>
+    </div>
+  </div>
+</section>
+
+<!-- Stack ribbon -->
+<div class="ribbon" aria-hidden="true">
+  <div class="ribbon__track" id="ribbon-track"></div>
+</div>
+
+<!-- ============================================================
+     TILE WALL — a full-width screen of big tiles. Tiles first spell a
+     message, then flip in a wave to show the Code Club logo.
+     ============================================================ -->
+<section class="tiles" id="meet" aria-label="Code Club MLRIT">
+  <h2 class="sr-only">CODE CLUB // MLRIT</h2>
+  <div class="tiles__wall">
+    <div class="tiles__grid" id="tiles-grid" aria-hidden="true"></div>
+    <div class="tiles__scan" aria-hidden="true"></div>
+  </div>
+</section>
+
+<!-- ============================================================
+     ABOUT — who we are
+     ============================================================ -->
+<section class="section" id="readme">
+  <div class="wrap">
+    <div class="sec-head" data-reveal>
+      <div>
+        <span class="kicker">00 // ABOUT</span>
+        <h2 class="sec-title">WHO WE ARE</h2>
+      </div>
+      <p class="sec-desc">Code Club is a student-run coding community at MLR Institute of Technology. We learn together, run events, and build projects that people use.</p>
+    </div>
+    <div class="manifesto">
+      <p class="manifesto__lead" data-reveal>No membership fee. No selection test. Any MLRIT student can join, pick a track, and start building with us.</p>
+      <p class="manifesto__note" data-reveal style="--d:80ms">Open lab every Wednesday and Friday, 5:30 to 8:00 PM, in room CC-LAB-01.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     NUMBERS — club stats
+     ============================================================ -->
+<section class="section" id="ecosystem">
+  <div class="wrap">
+    <div class="sec-head" data-reveal>
+      <div>
+        <span class="kicker">01 // NUMBERS</span>
+        <h2 class="sec-title">THE CLUB<br>IN NUMBERS</h2>
+      </div>
+      <p class="sec-desc">Members, events, projects and tracks, so far.</p>
+    </div>
+    <div class="readout" id="readout" aria-label="Club numbers" data-reveal></div>
+  </div>
+</section>
+
+<!-- ============================================================
+     SOLUTIONS — domains as solution cards (ethiack "how orgs work")
+     ============================================================ -->
+<section class="section" id="domains">
+  <div class="wrap">
+    <div class="sec-head" data-reveal>
+      <div>
+        <span class="kicker">02 // TRACKS</span>
+        <h2 class="sec-title">FOUR WAYS<br>TO BUILD</h2>
+      </div>
+      <p class="sec-desc">Four tracks to choose from. Pick one to see what you will build.</p>
+    </div>
+    <div class="domains" id="domains-grid"></div>
+  </div>
+</section>
+
+<!-- ============================================================
+     IMPACT — events as measured impact (ethiack "measured impact")
+     ============================================================ -->
+<section class="section" id="events">
+  <div class="wrap">
+    <div class="sec-head" data-reveal>
+      <div>
+        <span class="kicker">03 // EVENTS</span>
+        <h2 class="sec-title">WHAT'S ON</h2>
+      </div>
+      <p class="sec-desc">Upcoming hackathons, contests and workshops, plus past events.</p>
+    </div>
+
+    <div class="ev-tabs" id="ev-tabs" role="tablist" aria-label="Filter events"></div>
+    <div class="ev-head" aria-hidden="true">
+      <span>ID</span><span>DATE</span><span>EVENT</span><span>STATUS / VENUE</span>
+    </div>
+    <div class="ev-list" id="ev-list"></div>
+    <p class="ev-empty" id="ev-empty" hidden>Nothing in this lane yet. <a href="#contact">Suggest an event →</a></p>
+  </div>
+</section>
+
+<!-- ============================================================
+     TEAM
+     ============================================================ -->
+<section class="section" id="team">
+  <div class="wrap">
+    <div class="sec-head" data-reveal>
+      <div>
+        <span class="kicker">04 // TEAM</span>
+        <h2 class="sec-title">THE PEOPLE<br>WHO RUN THE CLUB</h2>
+      </div>
+      <p class="sec-desc">Six students run the club. One seat is open.</p>
+    </div>
+    <div class="team-grid" id="team-grid"></div>
+  </div>
+</section>
+
+<!-- ============================================================
+     JOIN
+     ============================================================ -->
+<section class="section" id="join">
+  <div class="wrap">
+    <div class="sec-head" data-reveal>
+      <div>
+        <span class="kicker">JOIN</span>
+        <h2 class="sec-title">JOIN THE CLUB.</h2>
+      </div>
+      <p class="sec-desc">No fees. No forms. Walk in, pick a track and start building.</p>
+    </div>
+    <div class="hero__cta" data-reveal>
+      <a class="btn btn--primary" href="#contact">JOIN THE CLUB <span aria-hidden="true">→</span></a>
+      <a class="btn" href="#domains">PICK YOUR TRACK</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     TERMINAL — the shell
+     ============================================================ -->
+<section class="section" id="terminal">
+  <div class="wrap">
+    <div class="sec-head" data-reveal>
+      <div>
+        <span class="kicker">05 // TERMINAL</span>
+        <h2 class="sec-title">TALK TO<br>THE MACHINE</h2>
+      </div>
+      <p class="sec-desc">The lab has a shell and it is not a prop. Type <code>help</code> to list commands. Try <code>boot</code> or <code>theme</code>.</p>
+    </div>
+    <div class="win term" id="term" data-reveal>
+      <div class="win__bar">
+        <span class="win__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="win__title">visitor@cc-lab-01 — shell</span>
+        <span class="win__meta">TTY1</span>
+      </div>
+      <div class="term__body" id="term-body" aria-live="polite"></div>
+      <form class="term__form" id="term-form" autocomplete="off">
+        <label class="term__prompt" for="term-input">visitor@cc-lab-01:~$</label>
+        <input id="term-input" class="term__input" type="text" spellcheck="false" autocapitalize="off" aria-label="Terminal command">
+      </form>
+      <div class="term__hint">TAB to complete // ↑ ↓ history // type help</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     CONTACT — SUMMON form
+     ============================================================ -->
+<section class="section" id="contact">
+  <div class="wrap">
+    <div class="sec-head" data-reveal>
+      <div>
+        <span class="kicker">06 // CONTACT</span>
+        <h2 class="sec-title">CONTACT US</h2>
+      </div>
+      <p class="sec-desc">Want to join, run a session, or build with us? Write to us. We reply within two working days.</p>
+    </div>
+
+    <div class="contact">
+      <form class="win contact__form" id="contact-form" data-reveal novalidate>
+        <div class="win__bar">
+          <span class="win__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="win__title">contact — new message</span>
+          <span class="win__meta">FORM</span>
+        </div>
+        <div class="summon">
+          <div class="summon__head"><span class="summon__star" aria-hidden="true">✦</span> SEND A MESSAGE</div>
+          <p class="summon__sub">Tell us what you want to ask. We read every message.</p>
+          <div class="field-row">
+            <div class="field">
+              <label for="cf-name">Name *</label>
+              <input id="cf-name" name="name" type="text" placeholder="Jane Doe" required>
+            </div>
+            <div class="field">
+              <label for="cf-email">Email *</label>
+              <input id="cf-email" name="email" type="email" placeholder="you@mlrit.ac.in" required>
+            </div>
+          </div>
+          <div class="field">
+            <label for="cf-topic">I want to…</label>
+            <select id="cf-topic" name="topic">
+              <option>Join the club</option>
+              <option>Propose an event or session</option>
+              <option>Ask a question</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="cf-msg">What are you building?</label>
+            <textarea id="cf-msg" name="message" rows="3" placeholder="A weeknight build, a hackathon idea, a bug you want help with…"></textarea>
+          </div>
+          <div class="summon__actions">
+            <button class="btn btn--primary" type="submit">SEND MESSAGE <span aria-hidden="true">→</span></button>
+            <span class="summon__note" id="cf-note">Opens your mail app, addressed to codeclub@mlrit.ac.in.</span>
+          </div>
+        </div>
+      </form>
+
+      <aside class="contact__side" data-reveal style="--d:80ms">
+        <div class="info">
+          <div class="info__cell">
+            <span class="info__k">Email</span>
+            <span class="info__v"><a href="mailto:codeclub@mlrit.ac.in">codeclub@mlrit.ac.in</a></span>
+          </div>
+          <div class="info__cell">
+            <span class="info__k">Room</span>
+            <span class="info__v">CC-LAB-01<br>Innovation Block, MLRIT</span>
+          </div>
+          <div class="info__cell">
+            <span class="info__k">Lab hours</span>
+            <span class="info__v">Wed + Fri<br>5:30 – 8:00 PM</span>
+          </div>
+          <div class="info__cell">
+            <span class="info__k">Campus</span>
+            <span class="info__v">Dundigal, Hyderabad<br>500043, Telangana</span>
+          </div>
+        </div>
+        <div class="socials">
+          <div class="socials__h">FIND US ELSEWHERE</div>
+          <div id="socials"></div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============================================================
+     FOOTER
+     ============================================================ -->
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot__top">
+      <div class="foot__brand">
+        <span class="foot__big">CODE CLUB<br><i>//</i> MLRIT</span>
+        <p>Student-run engineering lab at MLR Institute of Technology, Dundigal, Hyderabad. Built by students, for students, in the open.</p>
+      </div>
+      <div class="foot__cols">
+        <div>
+          <h4>READ</h4>
+          <a href="#readme">Who we are</a>
+          <a href="#domains">Tracks</a>
+          <a href="#events">Events</a>
+          <a href="#team">Team</a>
+          <a href="#terminal">Terminal</a>
+          <a href="#contact">Contact</a>
+        </div>
+        <div>
+          <h4>ELSEWHERE</h4>
+          <div id="foot-socials"></div>
+        </div>
+        <div>
+          <h4>THE LAB</h4>
+          <p>CC-LAB-01, Innovation Block<br>MLRIT, Hyderabad 500043</p>
+          <p>Wed + Fri // 5:30 PM</p>
+          <p><a href="mailto:codeclub@mlrit.ac.in">codeclub@mlrit.ac.in</a></p>
+        </div>
+      </div>
+    </div>
+    <div class="foot__bottom">
+      <span>© 2026 CODE CLUB // MLRIT</span>
+      <span>BUILT IN CC-LAB-01</span>
+      <span>MADE BY THE TEAM</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ============================================================
+     DOCK — Meter-style bottom dock, is the real navigation
+     ============================================================ -->
+<nav class="dock" id="dock" aria-label="Sections">
+  <a class="dock__item" href="#home" data-dock="home"><span class="dock__ico" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M3 10.5 10 4l7 6.5V17h-5v-4H8v4H3z"/></svg></span><span class="dock__lbl">Home</span></a>
+  <a class="dock__item" href="#domains" data-dock="domains"><span class="dock__ico" aria-hidden="true"><svg viewBox="0 0 20 20"><rect x="6" y="6" width="8" height="8"/><path d="M8 3v3M12 3v3M8 14v3M12 14v3M3 8h3M3 12h3M14 8h3M14 12h3"/></svg></span><span class="dock__lbl">Tracks</span></a>
+  <a class="dock__item" href="#events" data-dock="events"><span class="dock__ico" aria-hidden="true"><svg viewBox="0 0 20 20"><rect x="3" y="4" width="14" height="13"/><path d="M3 8h14M7 2v4M13 2v4"/></svg></span><span class="dock__lbl">Events</span></a>
+  <a class="dock__item" href="#team" data-dock="team"><span class="dock__ico" aria-hidden="true"><svg viewBox="0 0 20 20"><circle cx="7" cy="7" r="2.5"/><circle cx="14" cy="8" r="2"/><path d="M2.5 17c0-3 2-5 4.5-5s4.5 2 4.5 5M12 17c0-2.4 1.6-4 3.5-4 1 0 2 .5 2.5 1.5"/></svg></span><span class="dock__lbl">Team</span></a>
+  <a class="dock__item" href="#terminal" data-dock="terminal"><span class="dock__ico" aria-hidden="true"><svg viewBox="0 0 20 20"><rect x="2.5" y="4" width="15" height="12"/><path d="m6 8 3 2-3 2M10.5 12.5h4"/></svg></span><span class="dock__lbl">Terminal</span></a>
+  <a class="dock__item" href="#contact" data-dock="contact"><span class="dock__ico" aria-hidden="true"><svg viewBox="0 0 20 20"><rect x="2.5" y="5" width="15" height="10"/><path d="m3 6 7 5 7-5"/></svg></span><span class="dock__lbl">Contact</span></a>
+  <span class="dock__sep" aria-hidden="true"></span>
+  <button class="dock__item dock__item--up" id="to-top" type="button" title="Back to top"><span class="dock__ico" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M10 15V5M5 9l5-5 5 5"/></svg></span><span class="dock__lbl">Top</span></button>
+</nav>
+
+<!-- ============================================================
+     TRACK-SELECT FLOW — Verdiqt-style device dialog
+     ============================================================ -->
+<div class="flow" id="flow" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="flow-title-label">
+  <div class="flow__backdrop" data-flow-close></div>
+  <div class="flow__device" role="document">
+    <div class="flow__bar">
+      <span class="win__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span class="flow__title" id="flow-title-label">track select — cc-os</span>
+      <button class="flow__x" id="flow-close" type="button" aria-label="Close track select">✕</button>
+    </div>
+    <div class="flow__grid">
+      <div class="flow__screen">
+        <div class="flow__pult">
+          <canvas id="pult-canvas" class="pult__canvas" role="img" aria-label="CC-OS lab deck, a 3D handheld terminal that shows the chosen track"></canvas>
+          <canvas id="led-flow" class="led__canvas" role="img" aria-label="Track display"></canvas>
+        </div>
+        <div class="flow__steps" id="flow-steps"></div>
+        <div class="flow__panel" id="flow-panel"></div>
+      </div>
+      <div class="flow__rail" id="flow-rail" aria-label="Tracks"></div>
+    </div>
+  </div>
+</div>
+
+<script src="/codeclub.js"></script>
+</body>
+</html>

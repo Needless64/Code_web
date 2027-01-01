@@ -1,0 +1,1 @@
+function e(e,t){let n=e.firstChild;n&&n===e.lastChild&&n.nodeType===Node.TEXT_NODE?n.data!==t&&(n.data=t):e.textContent=t}export{e as t};

@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <script>(function(){var p=new URLSearchParams(location.search).get('palette');document.documentElement.dataset.palette=/^(violet|poison|sapphire|jewel|midway)$/.test(p||'')?p:'midway';})();</script>
+    <!-- the Elan sunburst (scripts/make-favicons.py renders the rest from favicon.svg); bump ?v= when the icons change -->
+    <link rel="icon" href="/favicon.ico?v=3" sizes="16x16 32x32 48x48" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=3" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=3" />
+    <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png?v=3" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png?v=3" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=3" />
+    <link rel="manifest" href="/site.webmanifest?v=3" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#040306" />
+    <title>Elan &amp; nVision 2027</title>
+    <meta name="description" content="Elan &amp; nVision 2027, IIT Hyderabad’s 18th techno-cultural fest, Jan 8–10, Kandi, Sangareddy: competitions, workshops, events, pronites, CA Program, accommodation." />
+    <link rel="canonical" href="https://elannvision.org/" />
+    <!-- link previews (WhatsApp, X, LinkedIn, Facebook): scripts/make-og-image.mjs renders og-image.jpg. Before the theme
+         reveal none of these may name the theme (src/data/fest.ts THEME_REVEALED) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Elan &amp; nVision" />
+    <meta property="og:title" content="Elan &amp; nVision 2027 · IIT Hyderabad" />
+    <meta property="og:description" content="The 18th edition of IIT Hyderabad’s annual techno-cultural fest, January 8–10, 2027: competitions, workshops, events, pronites, the Campus Ambassador Program and accommodation." />
+    <meta property="og:url" content="https://elannvision.org/" />
+    <meta property="og:image" content="https://elannvision.org/og-image.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="The Elan &amp; nVision sunburst and wordmark: January 8–10, 2027 · IIT Hyderabad" />
+    <meta property="og:locale" content="en_IN" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@elan_nvision" />
+    <meta name="twitter:title" content="Elan &amp; nVision 2027 · IIT Hyderabad" />
+    <meta name="twitter:description" content="The 18th edition of IIT Hyderabad’s annual techno-cultural fest, January 8–10, 2027: competitions, workshops, events, pronites, the Campus Ambassador Program and accommodation." />
+    <meta name="twitter:image" content="https://elannvision.org/og-image.jpg" />
+    <meta name="twitter:image:alt" content="The Elan &amp; nVision sunburst and wordmark: January 8–10, 2027 · IIT Hyderabad" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://elannvision.org/#organization","name":"Elan & nVision","url":"https://elannvision.org/","logo":"https://elannvision.org/favicon-192.png","email":"elan.nvision@sa.iith.ac.in","parentOrganization":{"@type":"CollegeOrUniversity","name":"Indian Institute of Technology Hyderabad","url":"https://www.iith.ac.in/"},"sameAs":["https://www.instagram.com/elan_nvision.iith","https://www.youtube.com/@Elan_nVisionIITHyderabad","https://x.com/elan_nvision","https://www.linkedin.com/company/elan-nvision-iith/","https://www.facebook.com/elannvision.iithyderabad/"],"contactPoint":[{"@type":"ContactPoint","contactType":"customer support","email":"elan.nvision@sa.iith.ac.in"},{"@type":"ContactPoint","contactType":"sponsorship","email":"elan.nvision.sponsorship@sa.iith.ac.in"},{"@type":"ContactPoint","contactType":"competitions","email":"elan.nvision.outreach@sa.iith.ac.in"},{"@type":"ContactPoint","contactType":"workshops","email":"elan.nvision.events@sa.iith.ac.in"}]},{"@type":"WebSite","@id":"https://elannvision.org/#website","name":"Elan & nVision","url":"https://elannvision.org/","publisher":{"@id":"https://elannvision.org/#organization"}},{"@type":"Event","@id":"https://elannvision.org/#event","name":"Elan & nVision 2027","url":"https://elannvision.org/","description":"Elan & nVision is the annual techno-cultural festival of the Indian Institute of Technology Hyderabad, celebrating its 18th edition: technical, cultural and literary competitions, workshops, events and pronites over three days.","startDate":"2027-01-08T00:00:00+05:30","endDate":"2027-01-10T23:59:59+05:30","eventStatus":"https://schema.org/EventScheduled","eventAttendanceMode":"https://schema.org/OfflineEventAttendanceMode","location":{"@type":"Place","name":"IIT Hyderabad","address":{"@type":"PostalAddress","streetAddress":"Indian Institute of Technology Hyderabad, Kandi","addressLocality":"Sangareddy","addressRegion":"Telangana","postalCode":"502284","addressCountry":"IN"}},"image":["https://elannvision.org/og-image.jpg"],"organizer":{"@id":"https://elannvision.org/#organization"}}]}</script>
+    <link rel="preload" href="/fonts/honey-star-lower.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/assets/design/title.svg" as="image" />
+    <style>html,body{background:#040306;margin:0}#boot{z-index:799;color:#ecdcc0;text-align:center;background:radial-gradient(85% 70% at 50% 28%,#74100f,#560a0f 58%,#32050c 100%),#32050c;place-items:center;font:15px/1.5 Georgia,Times New Roman,serif;transition:opacity .35s;display:grid;position:fixed;top:0;bottom:0;left:0;right:0;overflow:hidden}.boot__card{justify-items:center;gap:22px;padding:24px;display:grid}.boot__name{filter:drop-shadow(0 4px 18px #00000073);width:min(78vw,460px);height:auto}.boot__rule{background:#ecdcc02e;width:min(52vw,220px);height:2px;position:relative;overflow:hidden}.boot__rule:after{content:"";background:linear-gradient(90deg,#0000,#e8c06a,#0000);width:40%;animation:1.4s ease-in-out infinite boot-run;position:absolute;top:0;bottom:0;left:0;right:0}@keyframes boot-run{0%{transform:translate(-100%)}to{transform:translate(250%)}}.boot__help{justify-items:center;gap:14px;max-width:22rem;display:grid}.boot__help[hidden]{display:none}.boot__help p{opacity:.85;margin:0}.boot__help button{letter-spacing:.18em;text-transform:uppercase;color:#3a0c10;cursor:pointer;background:#ecdcc0;border:0;border-radius:3px;padding:14px 22px;font:600 13px/1 system-ui,-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Noto Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif}@media (prefers-reduced-motion:reduce){.boot__rule:after{animation:none;transform:translate(75%)}}</style>
+    <script type="module" crossorigin src="/_app/index-CFnTjpPr.js"></script>
+    <link rel="modulepreload" crossorigin href="/_app/rolldown-runtime-BLXQ4ufn.js">
+    <link rel="modulepreload" crossorigin href="/_app/motion-vendor-CISoPb_i.js">
+    <link rel="modulepreload" crossorigin href="/_app/react-vendor-By-3ALCf.js">
+    <link rel="modulepreload" crossorigin href="/_app/device-BnHiC91_.js">
+    <link rel="modulepreload" crossorigin href="/_app/motion-QRKvPqqR.js">
+    <link rel="modulepreload" crossorigin href="/_app/fest-hXrQFK-r.js">
+    <link rel="modulepreload" crossorigin href="/_app/store-BJYlc116.js">
+    <link rel="modulepreload" crossorigin href="/_app/showTimeline-Bp63AMPH.js">
+    <link rel="stylesheet" crossorigin href="/_app/index-3Rbi8RDm.css">
+  </head>
+  <body>
+    <div id="boot">
+      <div class="boot__card">
+        <img class="boot__name" src="/assets/design/title.svg" alt="Elan &amp; nVision" width="824" height="138" />
+        <div class="boot__rule" aria-hidden="true"></div>
+        <div class="boot__help" id="boot-help" role="alert" hidden>
+          <p>The curtain is stuck. A slow or dropped connection, most likely.</p>
+          <button type="button" id="boot-reload">Tap to reload</button>
+        </div>
+      </div>
+    </div>
+    <script>
+      /* the boot screen's watchdog: if the app's code fails to load (a dropped connection, or an old file asked for
+         just after a deploy), reload once on its own; after that, or if it is simply very slow, offer a reload */
+      (function () {
+        var KEY = 'elan:boot-reload';
+        function help(msg) {
+          var h = document.getElementById('boot-help');
+          if (!h || !document.getElementById('boot')) return;
+          if (msg) h.querySelector('p').textContent = msg;
+          h.hidden = false;
+        }
+        /* A build file can sit in this browser's cache as the wrong thing: asked for a moment before a deploy's files
+           were live, Cloudflare answered with the page's HTML, and the /_app/ rule (immutable, a year) kept that answer.
+           Every load then fails in this one browser, reload or not. So before any reload, every build file this page
+           has asked for is fetched again past the cache, which replaces a bad copy. window.__elanReload is shared with
+           the app (components/Recovery.tsx, main.tsx). */
+        function repair() {
+          var urls = {};
+          try {
+            performance.getEntriesByType('resource').forEach(function (e) { if (/\/_app\/[^?#]+\.(js|css)(\?|#|$)/.test(e.name)) urls[e.name.split('#')[0]] = 1; });
+            document.querySelectorAll('script[src],link[href]').forEach(function (el) { var u = el.src || el.href; if (u && /\/_app\/[^?#]+\.(js|css)(\?|#|$)/.test(u)) urls[u] = 1; });
+          } catch (e) {}
+          var list = Object.keys(urls).filter(own);
+          if (!list.length || !window.fetch) return Promise.resolve();
+          var all = Promise.all(list.map(function (u) { return fetch(u, { cache: 'reload', credentials: 'same-origin' }).catch(function () {}); }));
+          return Promise.race([all, new Promise(function (r) { setTimeout(r, 4000); })]);
+        }
+        window.__elanReload = function () { repair().then(function () { location.reload(); }); };
+        function reloadOnce() {
+          try {
+            var last = +sessionStorage.getItem(KEY) || 0;
+            if (Date.now() - last < 60000) return false;
+            sessionStorage.setItem(KEY, String(Date.now()));
+          } catch (e) { return false; }
+          window.__elanReload();
+          return true;
+        }
+        var btn = document.getElementById('boot-reload');
+        if (btn) btn.addEventListener('click', function () { window.__elanReload(); });
+        /* only the site's own code counts: a third-party script that fails (Cloudflare's analytics beacon, which ad
+           blockers and Brave block) or any other failed fetch used to reload the page and then show "stuck" */
+        function own(src) {
+          try { return new URL(src, location.href).origin === location.origin; } catch (e) { return false; }
+        }
+        window.addEventListener('error', function (e) {
+          var t = e.target;
+          if (t && t.tagName === 'SCRIPT' && own(t.src) && document.getElementById('boot') && !reloadOnce()) help();
+        }, true);
+        window.addEventListener('unhandledrejection', function (e) {
+          var r = e.reason, m = (r && (r.message || String(r))) || '';
+          var url = (m.match(/https?:\/\/[^\s'"]+/) || [location.href])[0];
+          if (/dynamically imported module|Importing a module script failed|error loading dynamically/i.test(m) && own(url) && document.getElementById('boot') && !reloadOnce()) help();
+        });
+        setTimeout(function () { help('Still raising the curtain. A slow connection? You can wait, or reload.'); }, 20000);
+      })();
+    </script>
+    <div id="root"></div>
+    <noscript>
+      <p style="color:#ece4d4;font-family:Georgia,serif;padding:2rem;text-align:center">Elan &amp; nVision 2027 — please enable JavaScript to enter.</p>
+    </noscript>
+  <script src="/auto-explore.js" defer></script>
+  </body>
+</html>

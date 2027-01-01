@@ -1,0 +1,73 @@
+{
+  "clown": {
+    "layers": [
+      "far",
+      "body",
+      "farArm",
+      "head",
+      "upper",
+      "fore",
+      "hand"
+    ]
+  },
+  "ringmaster": {
+    "layers": [
+      "far",
+      "body",
+      "farArm",
+      "head",
+      "upper",
+      "fore",
+      "hand"
+    ]
+  },
+  "jester": {
+    "layers": [
+      "far",
+      "body",
+      "farArm",
+      "head",
+      "upper",
+      "fore",
+      "hand"
+    ]
+  },
+  "magician": {
+    "layers": [
+      "far",
+      "body",
+      "farArm",
+      "head",
+      "upper",
+      "fore",
+      "hand"
+    ]
+  },
+  "balancer": {
+    "kind": "balancer",
+    "layers": [
+      "ball",
+      "legBack",
+      "legFront",
+      "body",
+      "head"
+    ]
+  },
+  "aerialist": {
+    "kind": "aerialist",
+    "layers": [
+      "main",
+      "head"
+    ]
+  },
+  "trapeze": {
+    "kind": "trapeze",
+    "layers": [
+      "main",
+      "dangleLeg",
+      "kickLeg",
+      "arm",
+      "head"
+    ]
+  }
+}
